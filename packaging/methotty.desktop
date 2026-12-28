@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=MethoTTY
+GenericName=Terminal Emulator
+GenericName[de]=Terminalemulator
+Comment=Open a terminal with tabs and split panes
+Comment[de]=Ein Terminal mit Tabs und geteilten Ansichten öffnen
+Exec=methotty
+Icon=methotty
+StartupWMClass=MethoTTY
+Terminal=false
+Categories=System;TerminalEmulator;
+Keywords=shell;command;console;prompt;

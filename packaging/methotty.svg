@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>MethoTTY</title>
+  <rect x="4" y="10" width="120" height="108" rx="24" fill="#17233b"/>
+  <path d="M4 38v-4a24 24 0 0 1 24-24h30l14 14h28a24 24 0 0 1 22 14Z" fill="#385176"/>
+  <path d="M24 61 L31 53 L56 74 L31 95 L24 87 L40 74 Z" fill="#60efcb"/>
+  <rect x="62" y="86" width="39" height="10" rx="5" fill="#ffcd78"/>
+</svg>

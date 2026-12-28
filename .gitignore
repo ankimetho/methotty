@@ -1,0 +1,5 @@
+/methotty
+/dist/methotty_*.deb
+/experiments/wayland-compositor/build/
+/experiments/wayland-compositor/__pycache__/
+.worktrees/

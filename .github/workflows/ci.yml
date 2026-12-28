@@ -1,0 +1,25 @@
+name: Linux
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install native build and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libwayland-dev libxkbcommon-dev pkg-config xvfb xauth \
+            dpkg-dev desktop-file-utils libxml2-utils
+      - run: make check build
+      - name: Test staged installation and Debian package without root
+        run: make check-package
+      - name: Start and close an X11 terminal
+        run: timeout 15s xvfb-run -a ./methotty -backend x11 -- /bin/sh -c 'printf "hello\n"; sleep 1'
+      - name: Record benchmarks
+        run: go test -run '^$' -bench . -benchmem -benchtime=300ms ./vt ./app

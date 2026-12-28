@@ -1,0 +1,14 @@
+Source: methotty
+Section: x11
+Priority: optional
+Maintainer: MethoTTY contributors <methotty@example.invalid>
+
+Package: methotty
+Architecture: any
+Depends: ${shlibs:Depends}
+Recommends: xdg-utils
+Conflicts: gterm
+Replaces: gterm
+Description: native terminal emulator for Wayland and X11
+ MethoTTY supports tabs, split panes, scrollback, Unicode and true color.
+ It includes bundled monospace fonts and supports font fallback.

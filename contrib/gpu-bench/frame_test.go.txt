@@ -1,0 +1,32 @@
+package app
+
+import (
+	"fmt"
+	"os"
+	"testing"
+)
+
+// Loaded only via go test -overlay. Export both cursor states before timing GL.
+func TestExportGPUFrames(t *testing.T) {
+	a, w := drawingApp(t)
+	f, err := os.Create(os.Getenv("GPU_FRAMES"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i := 0; i < 2; i++ {
+		a.cursorOn = !a.cursorOn
+		a.drawChanges()
+		if i == 0 {
+			r := a.frame.Bounds()
+			if _, err := fmt.Fprintln(f, r.Dx(), r.Dy(), w.damage.Min.Y, w.damage.Dy()); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if _, err := f.Write(a.frame.Pix); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := f.Close(); err != nil {
+		t.Fatal(err)
+	}
+}
